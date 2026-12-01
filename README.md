@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Grid/topology model, population agents, service queues, scenario runner. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with synthetic neighborhood graph, aggregate movement and service demand on fixed ticks; separate visual rendering from deterministic model.
+
+### Executable acceptance workload
+Simulate 1000 agents and a service closure, compare occupancy and queue counts to reference.
+
+### Formal obligations
+Population accounting, valid movement edges and queue bounds. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Agents/sec, tick latency and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
